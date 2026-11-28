@@ -26,6 +26,7 @@ td{border:1px solid #ccc;padding:7px}
 <h1>Cahier de comptes</h1>
 <p class="info" id="info"></p>
 <div class="np">
+<input id="d" type="date" aria-label="Date">
 <input id="s" placeholder="Description">
 <input id="m" type="number" inputmode="numeric" placeholder="Montant (FCFA)">
 <div id="e"></div>
@@ -67,10 +68,11 @@ function show(){var x=calc(D.rows),h="";
  var tb=document.getElementById("r");tb.innerHTML=h;
  var tds=tb.querySelectorAll("tr");var k=D.start>0?1:0;
  D.rows.forEach(function(r,i){tds[i+k].children[2].textContent=r.s+(r.t=="av"?" (avance)":"")})}
-function add(t){var s=document.getElementById("s").value.trim(),m=Math.round(Number(document.getElementById("m").value)),e=document.getElementById("e");
+function add(t){var dv=document.getElementById("d").value,s=document.getElementById("s").value.trim(),m=Math.round(Number(document.getElementById("m").value)),e=document.getElementById("e");
  e.textContent="";
- if(!s||!(m>0)){e.textContent="Remplis la description et le montant.";return}
- var row={t:t,s:s,m:m,d:new Date().toLocaleDateString("fr-FR")};
+ if(!dv||!s||!(m>0)){e.textContent="Remplis la date, la description et le montant.";return}
+ var p=dv.split("-");
+ var row={t:t,s:s,m:m,d:p[2]+"/"+p[1]+"/"+p[0]};
  if(calc(D.rows.concat([row])).bad){e.textContent="Caisse insuffisante : il reste "+f(calc(D.rows).c)+" FCFA. Utilise « Avance » si tu paies toi-même.";return}
  D.rows.push(row);save();document.getElementById("s").value="";document.getElementById("m").value="";show()}
 function del(i){var rows=D.rows.filter(function(_,k){return k!=i});
